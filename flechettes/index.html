@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fléchettes caméra</title>
+<meta name="claude:search" content="Compteur de fléchettes avec caméra : le téléphone posé sur un trépied filme une cible à pointes acier, repère chaque fléchette et compte les points tout seul. 101, 301, 501, 701, trois crickets, score max, tour de l'horloge, Shanghai, la moitié et killer, de 1 à 8 joueurs, avec annonce vocale et correction à la main. Dart scorer automatique aux couleurs d'une cible de pub.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<meta name="theme-color" content="#0d3527">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fléchettes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="video" playsinline muted autoplay aria-hidden="true"></video>
+
+<main id="setup">
+  <div class="hero"><div class="wrap">
+    <svg id="target" viewBox="-230 -230 460 460" aria-hidden="true"></svg>
+    <h1>Fléchettes</h1>
+    <p>La caméra compte tes points</p>
+    <button id="resume" hidden>Reprendre la partie</button>
+  </div></div>
+  <div class="wrap">
+    <section><h2>Jeu</h2><div class="games" id="games"></div><p class="rule" id="rule"></p><div id="opts"></div></section>
+    <section><h2>Joueurs</h2><div class="seg count" id="count" role="group" aria-label="Nombre de joueurs"></div>
+      <div class="names" id="names"></div><button class="plain" id="shuffle">Mélanger l'ordre</button></section>
+    <section><h2>Nombre de tours par joueur</h2><div class="rounds">
+      <input type="number" id="rounds" min="1" max="100" inputmode="numeric" aria-label="Nombre de tours">
+      <input type="range" id="slide" min="1" max="100" aria-label="Nombre de tours, curseur">
+      <div class="seg" id="presets"></div></div></section>
+    <section><h2>Réglages</h2>
+      <div class="opt"><span>Points</span><div class="seg" id="mode"></div></div>
+      <div class="opt"><span>Joueur suivant</span><div class="seg" id="auto"></div></div>
+      <div class="opt"><span>Annonce vocale</span><div class="seg" id="voice"></div></div>
+      <div class="opt"><span>Sons</span><div class="seg" id="sound"></div><button class="plain" id="try">Écouter</button></div></section>
+    <div class="go"><button id="start">Lancer la partie</button></div>
+  </div>
+</main>
+
+<main id="cam" hidden>
+  <div class="top"><button id="camBack">Retour</button><div><b>Caler la cible</b></div><button id="camHand">À la main</button></div>
+  <div class="view" id="view"><svg id="over" aria-hidden="true"></svg></div>
+  <div class="camfoot">
+    <p id="camMsg" role="status"></p>
+    <label id="zoomRow" hidden><span>Zoom</span><input type="range" id="zoom" aria-label="Zoom"></label>
+    <div class="acts2"><button id="camAlt" hidden></button><button id="camGo">Caler la cible</button></div>
+  </div>
+</main>
+
+<main id="game" hidden>
+  <div class="top"><button id="quit">Menu</button><div><b id="title"></b><span class="soft" id="round"></span></div><button id="mute"></button></div>
+  <div class="board" id="board"></div>
+  <div class="play">
+    <div class="eye" id="eye"><button id="thumbB" aria-label="Recaler la cible"><canvas id="thumb" width="256" height="256"></canvas></button><div><b id="eyeT" role="status"></b><span class="soft" id="eyeS"></span></div></div>
+    <div class="darts" id="darts"></div>
+    <div class="quick" id="quick"><button id="miss">Raté</button><button id="skip">Joueur suivant</button><button id="kb">Clavier</button></div>
+    <div class="pad" id="pad"><p id="fixT" hidden></p><div class="keys" id="keys"></div><button class="next" id="next" hidden></button></div>
+  </div>
+</main>
+<main id="end" hidden></main>
+<script src="jeux.js"></script>
+<script src="vision.js"></script>
+<script src="appli.js"></script>
+</body>
+</html>
